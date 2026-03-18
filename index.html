@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#a68966">
+    <title>Badaruak | Official Artisan Boutique & Atelier Padang</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #fdfcf9;
+            --gold: #a68966;
+            --dark: #121212;
+            --white: #ffffff;
+            --border: 1px solid rgba(166, 137, 102, 0.25);
+            --shadow: 0 25px 50px rgba(0,0,0,0.06);
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.8; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: 100px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; z-index: 1000; background: rgba(253, 252, 249, 0.98);
+            backdrop-filter: blur(25px); border-bottom: var(--border);
+            transition: 0.3s;
+        }
+        .logo { font-family: 'Cormorant Gramond', serif; font-size: 32px; letter-spacing: 12px; text-transform: uppercase; font-weight: 500; cursor: pointer; }
+        .nav-links { display: flex; gap: 5px; }
+        .nav-links button { background: none; border: none; font-family: 'Montserrat'; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; cursor: pointer; padding: 12px; transition: 0.3s; color: #666; }
+        .nav-links button.active { color: var(--gold); border-bottom: 2px solid var(--gold); }
+
+        /* --- PAGE SYSTEM --- */
+        .page { display: none; padding-top: 100px; min-height: 100vh; animation: fadeIn 0.6s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- MOBILE RESPONSIVE CSS --- */
+        @media (max-width: 768px) {
+            header { height: auto; padding: 15px 5%; flex-direction: column; gap: 10px; }
+            .logo { font-size: 20px; letter-spacing: 6px; }
+            .nav-links { width: 100%; overflow-x: auto; white-space: nowrap; justify-content: flex-start; padding-bottom: 10px; }
+            .nav-links button { font-size: 8px; padding: 8px 12px; }
+            .hero-text h1 { font-size: 3rem !important; }
+            .page { padding-top: 130px; }
+            .prod-grid { grid-template-columns: 1fr !important; }
+            .gal-grid { grid-template-columns: 1fr !important; }
+            .content-box { padding: 40px 20px !important; }
+            footer { grid-template-columns: 1fr !important; text-align: center; }
+        }
+
+        /* --- HERO --- */
+        .hero { height: 80vh; display: flex; align-items: center; justify-content: center; position: relative; color: white; text-align: center; overflow: hidden; }
+        .hero-img { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&q=80') center/cover; transition: 15s linear; }
+        .hero:hover .hero-img { transform: scale(1.15); }
+        .hero-text { position: relative; z-index: 5; }
+        .hero-text h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 7vw, 6rem); font-style: italic; font-weight: 300; line-height: 1; }
+
+        /* --- GALLERY GRID --- */
+        .gal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 40px 5%; }
+        .gal-item { height: 450px; overflow: hidden; position: relative; border: var(--border); }
+        .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: 1.5s; }
+        .gal-item:hover img { transform: scale(1.1); }
+        .gal-overlay { position: absolute; bottom: 0; width: 100%; padding: 30px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; }
+        .gal-overlay h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; }
+
+        /* --- CATALOG & QUANTITY --- */
+        .catalog-container { padding: 80px 5%; max-width: 1400px; margin: 0 auto; }
+        .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 35px; }
+        .prod-card { background: white; border: var(--border); padding: 25px; transition: var(--transition); display: flex; flex-direction: column; }
+        .prod-card:hover { transform: translateY(-10px); box-shadow: var(--shadow); border-color: var(--gold); }
+        .prod-img { width: 100%; aspect-ratio: 1/1; background: #f4f4f4; margin-bottom: 20px; overflow: hidden; }
+        .prod-img img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .prod-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; margin-bottom: 10px; height: 65px; display: flex; align-items: center; }
+        .prod-card p { font-size: 13px; color: #777; margin-bottom: 15px; min-height: 50px; }
+        
+        .qty-control { display: flex; align-items: center; justify-content: space-between; background: #fdfcf9; padding: 5px; margin-top: auto; border: 1px solid #eee; }
+        .qty-btn { width: 45px; height: 45px; border: none; background: white; cursor: pointer; font-size: 20px; font-weight: 300; transition: 0.3s; }
+        .qty-btn:hover { background: var(--gold); color: white; }
+        .qty-val { font-weight: 700; font-size: 16px; width: 40px; text-align: center; }
+        
+        .btn-order { width: 100%; padding: 18px; background: var(--dark); color: white; border: none; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-weight: 700; margin-top: 15px; transition: 0.3s; }
+        .btn-order:hover { background: var(--gold); }
+
+        /* --- STORY & CONTENT --- */
+        .content-box { max-width: 900px; margin: 0 auto; padding: 80px 20px; text-align: center; }
+        .content-box h2 { font-family: 'Cormorant Garamond', serif; font-size: 50px; margin-bottom: 40px; font-style: italic; }
+        .text-p { font-size: 18px; line-height: 2.3; color: #444; font-weight: 300; margin-bottom: 30px; text-align: justify; }
+
+        /* --- FOOTER --- */
+        footer { padding: 100px 8% 50px; background: #faf9f7; border-top: var(--border); display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; }
+        footer h4 { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 30px; color: var(--gold); }
+        footer p, footer a { font-size: 13px; color: #777; text-decoration: none; display: block; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="showPage('home')">Badaruak</div>
+        <nav class="nav-links">
+            <button onclick="showPage('home')" id="btn-home" class="active">Beranda</button>
+            <button onclick="showPage('catalog')" id="btn-catalog">Menu & Order</button>
+            <button onclick="showPage('story')" id="btn-story">Kisah Kami</button>
+            <button onclick="showPage('care')" id="btn-care">Instruksi</button>
+        </nav>
+    </header>
+
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-img"></div>
+            <div class="hero-text">
+                <p style="letter-spacing: 15px; text-transform: uppercase; margin-bottom: 20px;">Artisan Bakery Atelier</p>
+                <h1>Authentic <br>Toasted Heritage.</h1>
+            </div>
+        </section>
+
+        <section style="padding: 100px 5%; text-align: center;">
+            <span style="color: var(--gold); letter-spacing: 6px; font-size: 11px; text-transform: uppercase;">Visual Experience</span>
+            <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 45px; margin-top: 20px;">Kerenyahan Yang Hakiki</h2>
+            <div class="gal-grid">
+                <div class="gal-item">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900">
+                    <div class="gal-overlay"><h3>Keju Gondrong Segunung</h3></div>
+                </div>
+                <div class="gal-item">
+                    <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=900">
+                    <div class="gal-overlay"><h3>Meses Lumer Bar-bar</h3></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="catalog" class="page">
+        <div class="catalog-container">
+            <div style="text-align: center; margin-bottom: 80px;">
+                <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 50px;">Daftar Menu Roti Baka</h2>
+                <p style="color: var(--gold); letter-spacing: 4px; font-size: 11px; text-transform: uppercase;">Pilih Varian & Tentukan Jumlah</p>
+            </div>
+
+            <div class="prod-grid">
+                <div class="prod-card" data-name="Meses Lumer Bar-bar">
+                    <div class="prod-img"><img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=500"></div>
+                    <h3>Meses Lumer Bar-bar</h3>
+                    <p>Taburan meses kualitas ekspor yang tumpah-tumpah, lumer sempurna di dalam roti panas.</p>
+                    <div style="font-weight: 700; color: var(--gold);">IDR 45.000</div>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-val">1</span>
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <button class="btn-order" onclick="processOrder(this)">Pesan Ke WhatsApp</button>
+                </div>
+                <div class="prod-card" data-name="Keju Gondrong Segunung">
+                    <div class="prod-img"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500"></div>
+                    <h3>Keju Gondrong Segunung</h3>
+                    <p>Keju Cheddar premium diparut sampai menggunung menutupi seluruh permukaan roti.</p>
+                    <div style="font-weight: 700; color: var(--gold);">IDR 50.000</div>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-val">1</span>
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <button class="btn-order" onclick="processOrder(this)">Pesan Ke WhatsApp</button>
+                </div>
+                <div class="prod-card" data-name="Choco-Cheese Ultimate">
+                    <div class="prod-img"><img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=500"></div>
+                    <h3>Mix Choco-Cheese Ultimate</h3>
+                    <p>Perpaduan maut meses lumer dan keju gondrong. Keseimbangan manis gurih terbaik.</p>
+                    <div style="font-weight: 700; color: var(--gold);">IDR 55.000</div>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-val">1</span>
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <button class="btn-order" onclick="processOrder(this)">Pesan Ke WhatsApp</button>
+                </div>
+                <div class="prod-card" data-name="Ovomaltine Crunchy Spread">
+                    <div class="prod-img"><img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=500"></div>
+                    <h3>Ovomaltine Crunchy</h3>
+                    <p>Selai cokelat malt dengan tekstur keriuk yang tebal. Favorit pecinta cokelat modern.</p>
+                    <div style="font-weight: 700; color: var(--gold);">IDR 65.000</div>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-val">1</span>
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <button class="btn-order" onclick="processOrder(this)">Pesan Ke WhatsApp</button>
+                </div>
+                <div class="prod-card" data-name="Lotus Biscoff Caramel">
+                    <div class="prod-img"><img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=500"></div>
+                    <h3>Lotus Biscoff Caramel</h3>
+                    <p>Selai karamel biskuit Lotus yang wangi kayu manis, lumer di atas roti garing.</p>
+                    <div style="font-weight: 700; color: var(--gold);">IDR 70.000</div>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-val">1</span>
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <button class="btn-order" onclick="processOrder(this)">Pesan Ke WhatsApp</button>
+                </div>
+                <div class="prod-card" data-name="Smoked Wagyu Cheese">
+                    <div class="prod-img"><img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?w=500"></div>
+                    <h3>Smoked Wagyu Deluxe</h3>
+                    <p>Daging sapi Wagyu asap pilihan dengan lelehan keju emmental yang sangat mewah.</p>
+                    <div style="font-weight: 700; color: var(--gold);">IDR 125.000</div>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-val">1</span>
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <button class="btn-order" onclick="processOrder(this)">Pesan Ke WhatsApp</button>
+                </div>
+                <div class="prod-card" data-name="Srikaya Pandan Artisan">
+                    <div class="prod-img"><img src="https://images.unsplash.com/photo-1586444248902-2f64eddf13cf?w=500"></div>
+                    <h3>Srikaya Pandan Artisan</h3>
+                    <p>Selai srikaya buatan atelier dengan pandan asli. Manis, wangi, dan legit.</p>
+                    <div style="font-weight: 700; color: var(--gold);">IDR 40.000</div>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-val">1</span>
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <button class="btn-order" onclick="processOrder(this)">Pesan Ke WhatsApp</button>
+                </div>
+                <div class="prod-card" data-name="Nutella Bomb Hazelnut">
+                    <div class="prod-img"><img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=500"></div>
+                    <h3>Nutella Bomb Hazelnut</h3>
+                    <p>Isian Nutella melimpah yang meledak di mulut saat digigit. Cokelat kacang sejati.</p>
+                    <div style="font-weight: 700; color: var(--gold);">IDR 60.000</div>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-val">1</span>
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <button class="btn-order" onclick="processOrder(this)">Pesan Ke WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="story" class="page">
+        <div class="content-box">
+            <span>Our Journey</span>
+            <h2>Lahir dari Garasi Kayu Gadang</h2>
+            <p class="text-p">
+                Badaruak tidak dimulai di gedung megah. Kami lahir di sebuah garasi kecil di kawasan <strong>Kayu Gadang, Kuranji, Kota Padang</strong> pada awal 2024. Semangat kami sederhana: mengembalikan "jiwa" pada setiap potong roti baka.
+                <br><br>
+                Nama <strong>Badaruak</strong> adalah suara kejujuran. Ia menggambarkan bunyi renyah saat gigitan pertama bertemu dengan kulit roti yang terkaramelisasi mentega premium. Kami menggunakan teknik fermentasi lambat 48 jam agar menghasilkan tekstur yang tak terlupakan.
+            </p>
+            <div style="width:100%; height:400px; background:url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1000') center/cover; margin-bottom:40px; border:var(--border);"></div>
+            <p class="text-p">
+                Bagi kami, kualitas adalah harga mati. Tidak ada pengawet, tidak ada pemutih. Hanya gandum terbaik, mentega fermentasi, dan ragi alami yang kami rawat dengan penuh dedikasi.
+            </p>
+        </div>
+    </div>
+
+    <div id="care" class="page">
+        <div class="content-box">
+            <span>Atelier Guide</span>
+            <h2>Instruksi Menikmati Badaruak</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; text-align: left;">
+                <div style="padding: 40px; border: var(--border); background: white;">
+                    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold); margin-bottom: 20px;">Penyimpanan</h3>
+                    <p>Simpan dalam wadah kedap udara. Suhu ruang maksimal 24 jam. Di kulkas (chiller) bisa bertahan hingga 3 hari agar kesegaran mentega terjaga.</p>
+                </div>
+                <div style="padding: 40px; border: var(--border); background: white;">
+                    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold); margin-bottom: 20px;">Cara Memanaskan</h3>
+                    <p>Gunakan Air Fryer/Oven suhu 180°C selama 3-5 menit untuk sensasi "Badaruak" (renyah) maksimal. **Hindari Microwave** karena akan membuat roti menjadi alot.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div>
+            <div class="logo">Badaruak</div>
+            <p>Atelier roti baka artisan pertama di Kota Padang. Fokus pada kualitas bahan dan kerenyahan autentik.</p>
+        </div>
+        <div>
+            <h4>Kontak Kami</h4>
+            <p>Jl. By Pass Kayu Gadang No.46,<br>Kuranji, Kota Padang.</p>
+            <p>WhatsApp: +62 852-7462-7966</p>
+        </div>
+        <div>
+            <h4>Navigasi</h4>
+            <p onclick="showPage('home')" style="cursor:pointer">Beranda</p>
+            <p onclick="showPage('catalog')" style="cursor:pointer">Menu & Order</p>
+            <p onclick="showPage('story')" style="cursor:pointer">Kisah Kami</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + (pageId === 'care' ? 'care' : (pageId === 'story' ? 'story' : pageId))).classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function updateQty(btn, change) {
+            let valSpan = btn.parentElement.querySelector('.qty-val');
+            let current = parseInt(valSpan.innerText);
+            if (current + change >= 1) {
+                valSpan.innerText = current + change;
+            }
+        }
+
+        function processOrder(btn) {
+            let card = btn.closest('.prod-card');
+            let name = card.getAttribute('data-name');
+            let qty = card.querySelector('.qty-val').innerText;
+            let phone = "6285274627966";
+            let msg = `Halo Badaruak Artisan, saya mau pesan:\n\n*${name}*\nJumlah: *${qty} Porsi*\n\nMohon diinfokan totalannya ya. Terima kasih!`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`);
+        }
+    </script>
+
+</body>
+</html>
